@@ -1,0 +1,134 @@
+.footer {
+  background-color: #111 !important;
+  color: #ccc;
+  font-size: 15px;
+}
+
+.footer h4 {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.footer .btn-link {
+  display: block;
+  padding: 0.3rem 0;
+  color: #aaa;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer .btn-link:hover {
+  color: #0d6efd;
+  text-decoration: underline;
+}
+
+.footer p,
+.footer a {
+  margin: 0;
+}
+
+.footer .fa,
+.footer i {
+  margin-right: 10px;
+  color: #0d6efd;
+}
+
+.footer .btn-social {
+  margin-right: 10px;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.footer .btn-social:hover {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: #fff;
+}
+
+.footer .img-fluid {
+  border-radius: 4px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.footer .img-fluid:hover {
+  transform: scale(1.05);
+}
+
+.footer .form-control {
+  border-radius: 0;
+}
+
+.footer .btn-primary {
+  border-radius: 0;
+}
+
+.footer .footer-menu a {
+  margin-left: 15px;
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer .footer-menu a:hover {
+  color: #0d6efd;
+}
+
+@media (max-width: 576px) {
+  .footer .footer-menu a {
+    display: inline-block;
+    margin: 5px 10px;
+  }
+}
+.footer .btn-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;               /* Adjusted size */
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  color: #fff;
+  font-size: 18px;
+  margin-right: 10px;
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+
+.footer .btn-social i {
+  line-height: 1;
+}
+
+.footer .btn-social:hover {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: #fff;
+}
+.footer .btn-social {
+  border: none;           /* Remove border */
+  border-radius: 0;       /* Remove circle shape */
+  width: auto;            /* Remove fixed width */
+  height: auto;           /* Remove fixed height */
+  padding: 0;             /* Remove padding if any */
+  background-color: transparent; /* Keep transparent background */
+  color: #fff;            /* Keep icon color (or adjust as needed) */
+  font-size: 18px;
+  margin-right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.footer .btn-social:hover {
+  background-color: transparent;  /* No background on hover */
+  border-color: transparent;      /* No border on hover */
+  color: #0d6efd;                 /* Change icon color on hover if you want */
+}

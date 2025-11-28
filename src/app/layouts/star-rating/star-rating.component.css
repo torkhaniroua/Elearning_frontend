@@ -1,0 +1,21 @@
+.star-rating {
+    font-size: 30px;
+  }
+
+  .star {
+    color: rgb(231, 200, 20);
+  }
+
+  .star.full::before {
+    content: '\2605';
+  }
+
+  .star.empty::before {
+    content: '\2606';
+  }
+
+  @media screen and (max-width: 768px) {
+    .star-rating{
+      font-size: 15px;
+    }
+  }

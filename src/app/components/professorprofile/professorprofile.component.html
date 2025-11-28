@@ -1,0 +1,117 @@
+
+<div class="profile-wrapper" id="profilecard">
+  <div class="profile-card" *ngFor="let professor of profileDetails">
+    <div class="avatar">
+      <img [src]="avatarUrl(professor)" alt="avatar">
+    </div>
+    <div class="profile-name">{{ professor.professorname }}</div>
+    <div class="profile-badge">{{ professor.professorid }}</div>
+
+    <div class="profile-details">
+      <div class="row-line">
+        <span class="label">Mobile</span>
+        <span class="value">{{ professor.mobile }}</span>
+      </div>
+      <div class="row-line">
+        <span class="label">Gender</span>
+        <span class="value">{{ professor.gender }}</span>
+      </div>
+      <div class="row-line">
+        <span class="label">Profession</span>
+        <span class="value">{{ professor.degreecompleted }}</span>
+      </div>
+      <div class="row-line">
+        <span class="label">Institution</span>
+        <span class="value">{{ professor.institutionname }}</span>
+      </div>
+      <div class="row-line">
+        <span class="label">Email</span>
+        <span class="value">{{ professor.email }}</span>
+      </div>
+      <div class="row-line">
+        <span class="label">Experience</span>
+        <span class="value">{{ professor.experience }} years</span>
+      </div>
+    </div>
+
+    <button class="editbtn" (click)="editProfile()"><i class="fa fa-edit"></i> Edit profile</button>
+    <small id="message" *ngIf="temp === true" class="success-msg"><b>Profile Updated Successfully !!!</b></small>
+  </div>
+</div>
+
+<div class="edit-wrapper" id="profileform">
+  <div class="edit-card">
+    <h2>Update Professor Profile</h2>
+    <div class="status" *ngIf="temp === true">Profile updated successfully!</div>
+    <div class="status muted" *ngIf="temp === false">Dear {{loggedUser}}, update your profile here</div>
+
+    <div class="photo-bar">
+      <div class="avatar preview">
+        <img [src]="avatarUrl(professor)" alt="avatar">
+      </div>
+      <div class="photo-actions">
+        <span class="change-photo" (click)="fileInput.click()">Change photo</span>
+        <input #fileInput type="file" accept="image/*" (change)="onFileSelected($event)" hidden>
+        <button type="button" class="upload-btn" [disabled]="!selectedFile" (click)="uploadAvatar()">Upload</button>
+        <div class="selected-file" *ngIf="selectedFileName">{{selectedFileName}}</div>
+        <small class="upload-msg">{{avatarMsg}}</small>
+      </div>
+    </div>
+
+    <form #Updateform="ngForm" (ngSubmit)="updateProfessorProfile()" class="form-grid">
+      <div class="field">
+        <label>Professor Name *</label>
+        <input type="text" name="professorname" [(ngModel)]="professor.professorname" required #professorname="ngModel">
+      </div>
+      <div class="field">
+        <label>Gender *</label>
+        <select name="professorgender" [(ngModel)]="professor.gender" required #professorgender="ngModel">
+          <option value="" disabled selected>Select gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Experience (years) *</label>
+        <input type="number" name="experience" [(ngModel)]="professor.experience" required #experience="ngModel">
+      </div>
+      <div class="field">
+        <label>Email *</label>
+        <input type="email" name="professoremail" [(ngModel)]="professor.email" required pattern="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$" #professoremail="ngModel">
+      </div>
+      <div class="field">
+        <label>Mobile *</label>
+        <div class="input-flag">
+          <select name="profcode" [(ngModel)]="selectedDial" required>
+            <option *ngFor="let c of countryCodes" [value]="c.code">{{c.code}} ({{c.label}})</option>
+          </select>
+          <input type="tel" name="professormobile" [(ngModel)]="mobileLocal" required #professormobile="ngModel" placeholder="mobile number">
+        </div>
+      </div>
+      <div class="field">
+        <label>Degree *</label>
+        <input type="text" name="degreecompleted" [(ngModel)]="professor.degreecompleted" required #degreecompleted="ngModel">
+      </div>
+      <div class="field">
+        <label>Institution *</label>
+        <input type="text" name="institutionname" [(ngModel)]="professor.institutionname" required #institutionname="ngModel">
+      </div>
+      <div class="field">
+        <label>Department *</label>
+        <input type="text" name="department" [(ngModel)]="professor.department" required #department="ngModel">
+      </div>
+      <div class="field">
+        <label>New password</label>
+        <input type="password" name="pwd" [(ngModel)]="professor.password" #professorpassword="ngModel" placeholder="Leave blank to keep current password">
+        <small class="hint">At least 6 characters with upper, lower, digit, special char.</small>
+      </div>
+      <div class="field">
+        <label>Confirm password</label>
+        <input type="password" name="ConfirmPassword" [(ngModel)]="profConfirmPassword" #professorconfirmPassword="ngModel">
+      </div>
+
+      <button [disabled]="Updateform.form.invalid || (professor.password && profConfirmPassword !== professor.password)" type="submit" class="save-btn">Save changes</button>
+    </form>
+  </div>
+</div>

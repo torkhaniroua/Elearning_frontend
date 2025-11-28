@@ -1,0 +1,66 @@
+
+<section class="prof-list">
+  <div class="heading">
+    <h2>Professor Directory</h2>
+    <p>Explore all instructors and their expertise.</p>
+  </div>
+
+  <div class="card-grid">
+    <app-chat *ngIf="ChatIsOpen && (_loginServie.isUserLoggedIn() || _loginServie.isAdminLoggedIn())"
+              [(isOpen)]="ChatIsOpen" [receiver]="chatReceiver"></app-chat>
+
+    <div class="prof-card" *ngFor="let professor of professorlist | async">
+      <div class="prof-top">
+        <div class="avatar">
+          <img *ngIf="professor.gender?.toLowerCase() === 'male'" src="assets/img/maleprofessor.png" alt="avatar">
+          <img *ngIf="professor.gender?.toLowerCase() === 'female'" src="assets/img/femaleprofessor.png" alt="avatar">
+          <img *ngIf="!professor.gender" src="assets/img/maleprofessor.png" alt="avatar">
+        </div>
+        <div class="top-info">
+          <div class="name-line">
+            <div class="name">{{professor.professorname}}</div>
+            <div class="actions">
+              <button class="icon-btn" *ngIf="_loginServie.isUserLoggedIn() || _loginServie.isAdminLoggedIn()" (click)="openChat(professor.email)">
+                <i class="fa fa-comment"></i>
+              </button>
+              <button class="icon-btn danger" *ngIf="_loginServie.isAdminLoggedIn()" (click)="deleteUserNow(professor.email)">
+                <i class="fa fa-trash-o"></i>
+              </button>
+            </div>
+          </div>
+          <div class="subtitle">{{professor.department}} • {{professor.experience}} years experience</div>
+          <div class="email">{{professor.email}}</div>
+        </div>
+      </div>
+
+      <div class="grid-data">
+        <div class="cell">
+          <div class="label">ID</div>
+          <div class="value">{{professor.professorid}}</div>
+        </div>
+        <div class="cell">
+          <div class="label">Institution</div>
+          <div class="value">{{professor.institutionname}}</div>
+        </div>
+        <div class="cell">
+          <div class="label">Degree</div>
+          <div class="value">{{professor.degreecompleted}}</div>
+        </div>
+        <div class="cell">
+          <div class="label">Gender</div>
+          <div class="value">{{professor.gender}}</div>
+        </div>
+        <div class="cell">
+          <div class="label">Mobile</div>
+          <div class="value">{{professor.mobile}}</div>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <span *ngIf="professor.status === 'accept'" class="status approved">Approved</span>
+        <span *ngIf="professor.status === 'reject'" class="status rejected">Rejected</span>
+        <span *ngIf="professor.status === 'false'" class="status pending">Pending</span>
+      </div>
+    </div>
+  </div>
+</section>

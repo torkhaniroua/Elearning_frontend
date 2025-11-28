@@ -1,0 +1,144 @@
+<!-- Filtre global -->
+<div style="margin: 20px 10%; display: flex; align-items: center; gap: 10px;">
+  <label for="courseFilter">Filter by Type:</label>
+  <select id="courseFilter" [(ngModel)]="selectedFilter" (change)="$event.preventDefault()" style="padding: 5px;">
+    <option value="All">All</option>
+    <option value="Premium">Premium</option>
+    <option value="Free">Free</option>
+  </select>
+</div>
+
+<!-- Courses with Youtube Videos -->
+<div id="youtubecoursecard" style="margin-left: 10%; margin-right: 10%; margin-top: 5%;">
+  <div class="headtext">Courses with Youtube Videos</div>
+
+  <owl-carousel-o [options]="owlOptions" (dragging)="owlDragging($event)">
+    <ng-container *ngIf="youtubecourselist | async as youtubeCourses">
+      <ng-container *ngFor="let course of filterCoursesByType(youtubeCourses)">
+        <ng-template carouselSlide class="card" style="width: 25rem;">
+          <youtube-player style="margin-right: 5%;" [videoId]="course.youtubeurl" suggestedQuality="highres" [height]="180" [width]="300"></youtube-player>
+          <div class="card-body" (click)="getcoursedetails(course.coursename)" style="box-shadow: 2px 2px 15px 8px rgb(147, 158, 147); margin-right: 5%; margin-bottom: 10%; width: 300px; background-color: white;">
+            <h4 class="card-title text-center" style="margin-bottom: 4%;"><b>{{course.coursename}}</b></h4>
+            <h6 class="text-center" style="padding: 5px 10px; background-color: darkgoldenrod; border-radius: 5px; font-weight: bold; width: 55%; color: white;">
+              {{course.courseid}}
+            </h6>
+            <div><b style="color: darkred; font-size: large;">Instructor:</b> {{course.instructorname}}</div>
+            <div><b style="color: darkred; font-size: large;">Learners:</b> {{course.enrolledcount}} enrolled previously</div>
+            <div><b style="color: darkred; font-size: large;">Level:</b> {{course.skilllevel}}</div>
+            <div><b style="color: darkred; font-size: large;">Language:</b> {{course.language}}</div>
+            <p class="card-text" style="color: darkblue; font-size: large;"><br>{{course.description}}</p>
+            <a (click)="getcoursedetails(course.coursename)" class="btn btn-primary" style="margin: 0 auto; border: none; display: block; width: fit-content;">More Info</a>
+             <button
+              *ngIf="course.isPremuim"
+              class="btn btn-warning"
+              style="margin-top: 10px; display: block; width: fit-content;"
+              routerLink="/gop"
+            >
+Go Premium
+            </button>
+          </div>
+        </ng-template>
+      </ng-container>
+    </ng-container>
+  </owl-carousel-o>
+</div>
+
+<!-- Courses with Website Content -->
+<div id="websitecoursecard" style="margin-left: 10%; margin-right: 10%; margin-top: 5%;">
+  <div class="headtext">Courses with Website Content</div>
+
+  <owl-carousel-o [options]="owlOptions" (dragging)="owlDragging($event)">
+    <ng-container *ngIf="websitecourselist | async as websiteCourses">
+      <ng-container *ngFor="let course of filterCoursesByType(websiteCourses)">
+        <ng-template carouselSlide class="card" style="width: 18rem;">
+          <div class="card-body" (click)="getcoursedetails(course.coursename)" style="box-shadow: 2px 2px 15px 8px rgb(147, 158, 147); margin-right: 5%; margin-top: 2%; margin-bottom: 10%; width: 300px; background-color: white;">
+            <img class="card-img-top" src="assets/img/websitebg.png" alt="{{course.courseid}}">
+            <hr>
+            <h4 class="card-title text-center" style="margin-bottom: 4%;"><b>{{course.coursename}}</b></h4>
+            <h6 class="text-center" style="padding: 5px 10px; background-color: darkgoldenrod; border-radius: 5px; font-weight: bold; width: 55%; color: white;">
+              {{course.courseid}}
+            </h6>
+            <div><b style="color: darkred; font-size: large;">Instructor:</b> {{course.instructorname}}</div>
+            <div><b style="color: darkred; font-size: large;">Learners:</b> {{course.enrolledcount}} enrolled previously</div>
+            <div><b style="color: darkred; font-size: large;">Level:</b> {{course.skilllevel}}</div>
+            <div><b style="color: darkred; font-size: large;">Language:</b> {{course.language}}</div>
+            <p class="card-text" style="color: darkblue; font-size: large;"><br>{{course.description}}</p>
+            <a (click)="getcoursedetails(course.coursename)" class="btn btn-primary" style="margin: 0 auto; border: none; display: block; width: fit-content;">More Info</a>
+          </div>
+        </ng-template>
+      </ng-container>
+    </ng-container>
+  </owl-carousel-o>
+</div>
+
+<!-- Course Details Card -->
+<div id="coursedetailscard" style="margin-left: 30%; margin-top: 5%;" *ngFor="let data of courselist | async">
+  <div class="card-body" style="box-shadow: 2px 2px 15px 8px rgb(147, 158, 147); margin-right: 5%; margin-bottom: 10%; padding-left: 3%; width: 520px; border-radius: 10px; background-color: white;">
+    <h4 class="card-title text-center" style="margin-bottom: 4%; font-size: 30px;"><b>{{data.coursename}}</b></h4>
+    <h6 class="text-center" style="padding: 5px 10px; background-color: darkgoldenrod; border-radius: 5px; font-weight: bold; margin-bottom: 4%; width: 40%; color: white;">
+      {{data.courseid}}
+    </h6>
+    <div><b style="color: darkred; font-size: large;">Instructor Name:</b> <span style="margin-left: 14%">{{data.instructorname}}</span></div>
+    <div><b style="color: darkred; font-size: large;">Instructor Institution:</b> <span style="margin-left: 6%">{{data.instructorinstitution}}</span></div>
+    <div><b style="color: darkred; font-size: large;">Enrolled Date:</b> <span style="margin-left: 19%">{{data.enrolleddate}}</span></div>
+    <div><b style="color: darkred; font-size: large;">Learners:</b> <span style="margin-left: 28%">{{data.enrolledcount}} learners enrolled previously</span></div>
+    <div><b style="color: darkred; font-size: large;">Course Type:</b> <span style="margin-left: 21.5%">{{data.coursetype}} contents</span></div>
+    <div><b style="color: darkred; font-size: large;">Level:</b> <span style="margin-left: 34%">{{data.skilllevel}}</span></div>
+    <div><b style="color: darkred; font-size: large;">Language:</b> <span style="margin-left: 26%">{{data.language}}</span></div>
+    <p class="card-text" style="color: darkblue; font-size: large;"><br>{{data.description}}</p>
+
+    <div *ngFor="let status of enrollmentstatus | async">
+      <div *ngIf="status === 'notenrolled'">
+        <a *ngIf="data.coursetype === 'Youtube'" (click)="enrollcourse(data, loggedUser, currRole)" id="enrollbtn" class="btn btn-primary" style="margin-right: 8%; margin-left: 3%;">Enroll Now</a>
+        <a *ngIf="data.coursetype === 'Youtube'" id="enrolledbtn" class="btn btn-secondary" style="display: none; margin-right: 8%; margin-left: 7%;">Enrolled</a>
+      </div>
+      <div *ngIf="status === 'enrolled'">
+        <a *ngIf="data.coursetype === 'Youtube'" class="btn btn-secondary" style="margin-right: 8%; margin-left: 7%;">Enrolled</a>
+      </div>
+    </div>
+
+    <div *ngIf="data.coursetype === 'Youtube'" style="margin-top: -7.5%; margin-left: 28%;">
+      <a (click)="visitCourse(data.coursename)" class="btn btn-primary" style="margin-right: 2%; border: none;">Visit Course</a>
+      <a (click)="backToCourseList()" class="btn btn-primary" id="courselistbtn" style="border: none; margin-right: 2%;">Courselist</a>
+    </div>
+
+    <div *ngIf="data.coursetype === 'Website'" style="margin-top: 0%; margin-left: 10%;">
+      <a (click)="gotoURL(data.websiteurl)" class="btn btn-primary" style="margin-right: 8%; border: none;">Visit Course</a>
+      <a (click)="backToCourseList()" class="btn btn-primary" id="courselistbtn" style="border: none; margin-right: 2%;">Courselist</a>
+    </div>
+
+    <div *ngFor="let status of wishliststatus | async">
+      <div *ngIf="status === 'notliked'" style="margin-top: -7.5%; margin-left: 90%; ">
+        <a id="wishlistbtn" (click)="addToWishList(data, loggedUser, currRole)" style="background-color: transparent; outline: none; font-weight: bolder; border: none;">
+          <i class="fa fa-heart-o fa-2x" style="color: red;"></i><b style="font-size: larger;"> Like</b>
+        </a>
+        <a id="likedbtn" style="display: none; margin-right: 8%; margin-left: 6%; font-weight: bolder; background-color: transparent; outline: none; border: none;">
+          <i class="fa fa-heart fa-2x" style="color: red;"></i><b style="font-size: larger;"> Fav</b>
+        </a>
+      </div>
+      <div *ngIf="status === 'liked'" style="margin-top: -7.5%; margin-left: 76%;">
+        <a style="margin-right: 8%; font-weight: bolder; background-color: transparent; outline: none; border: none;">
+          <i class="fa fa-heart fa-2x" style="color: red;"></i><b style="font-size: larger;"> Fav</b>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Enrollment Success Message -->
+<div id="enrollsuccess" style="margin-left: 5%; margin-top: 3%;">
+  <div class="card-body" style="box-shadow: 2px 2px 15px 8px rgb(147, 158, 147); margin-right: 5%; margin-bottom: 10%; padding: 25px; height: 550px; width: 95%; border-radius: 10px; background-color: white;">
+    <div style="width: 100%; height: 135px; border-radius: 10px; background-color: rgb(103, 219, 219); padding: 20px 35px;">
+      <h4 class="card-title text-center" style="color: white; margin-bottom: 0; font-size: 40px;"><b>Course Enrolled Successfully</b></h4>
+    </div>
+    <h3 style="color: green; font-weight: bolder; margin-top: 20px; text-align: center;">Thank you for enrolling!</h3>
+    <h4 style="color: green; font-weight: bolder; margin-top: 5px; text-align: center;">Please check your dashboard for course details.</h4>
+    <img src="assets/img/enrollsuccess.png" alt="Enrollment Success" style="width: 70%; margin: 50px auto; display: block;">
+    <p style="color: green; font-size: 18px; font-weight: bold; text-align: center;">
+      <i class="fa fa-check-circle" aria-hidden="true"></i> You have successfully enrolled in the course.
+    </p>
+    <div style="text-align: center;">
+      <a (click)="backToCourseList()" class="btn btn-primary" style="border: none; margin-top: 20px;">Back to Courses</a>
+    </div>
+  </div>
+</div>

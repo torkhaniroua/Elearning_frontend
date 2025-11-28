@@ -1,0 +1,110 @@
+﻿
+<div class="profile-wrapper" id="profilecard">
+  <div class="profile-card" *ngFor="let user of profileDetails">
+    <div class="avatar">
+      <img *ngIf="user.avatarUrl" [src]="normalizeAvatar(user.avatarUrl)" alt="avatar">
+      <div class="avatar-placeholder" *ngIf="!user.avatarUrl">
+        <span>{{ user.username?.charAt(0) || 'U' }}</span>
+      </div>
+    </div>
+    <div class="profile-name">{{ user.username }}</div>
+    <div class="profile-badge">{{ user.userid }}</div>
+
+    <div class="profile-details">
+      <div class="row-line">
+        <span class="label">Mobile</span>
+        <span class="value">{{ user.mobile }}</span>
+      </div>
+      <div class="row-line">
+        <span class="label">Gender</span>
+        <span class="value">{{ user.gender }}</span>
+      </div>
+      <div class="row-line">
+        <span class="label">Profession</span>
+        <span class="value">{{ user.profession }}</span>
+      </div>
+      <div class="row-line">
+        <span class="label">Email</span>
+        <span class="value">{{ user.email }}</span>
+      </div>
+    </div>
+
+    <button class="editbtn" (click)="editProfile()"><i class="fa fa-edit"></i> Edit profile</button>
+    <small id="message" *ngIf="temp === true" class="success-msg"><b>Profile Updated Successfully !!!</b></small>
+  </div>
+</div>
+
+<div class="edit-wrapper" id="profileform">
+  <div class="edit-card">
+    <h2>Update User Profile</h2>
+    <div class="status" *ngIf="temp === true">Profile updated successfully!</div>
+    <div class="status muted" *ngIf="temp === false">Dear {{loggedUser}}, update your profile here</div>
+
+    <div class="photo-row">
+      <div class="avatar">
+        <img *ngIf="user.avatarUrl" [src]="normalizeAvatar(user.avatarUrl)" alt="avatar">
+        <img *ngIf="!user.avatarUrl && user.gender?.toLowerCase() === 'female'" src="assets/img/femaleuser.png" alt="avatar">
+        <img *ngIf="!user.avatarUrl && user.gender?.toLowerCase() === 'male'" src="assets/img/maleuser.png" alt="avatar">
+        <div class="avatar-placeholder" *ngIf="!user.avatarUrl && !user.gender">
+          <span>{{ user.username?.charAt(0) || 'U' }}</span>
+        </div>
+      </div>
+      <div class="photo-actions">
+        <input #fileInput type="file" accept="image/*" (change)="onFileSelected($event)" hidden>
+        <button type="button" class="upload-btn secondary" (click)="fileInput.click()">Select photo</button>
+        <div class="selected-file" *ngIf="selectedFileName">{{selectedFileName}}</div>
+        <button type="button" class="upload-btn" [disabled]="!selectedFile" (click)="uploadAvatar()">Upload photo</button>
+        <small class="upload-msg">{{avatarMsg}}</small>
+      </div>
+    </div>
+
+    <form #Updateform="ngForm" (ngSubmit)="updateUserProfile()" class="form-grid">
+      <div class="field">
+        <label>User name *</label>
+        <input type="text" name="username" [(ngModel)]="user.username" required #username="ngModel">
+      </div>
+      <div class="field">
+        <label>Gender *</label>
+        <select name="usergender" [(ngModel)]="user.gender" required #usergender="ngModel">
+          <option value="" disabled selected>Select gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Profession *</label>
+        <input type="text" name="userprofession" [(ngModel)]="user.profession" required #userprofession="ngModel">
+      </div>
+      <div class="field">
+        <label>Email *</label>
+        <input type="email" name="useremail" [(ngModel)]="user.email" required pattern="^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$" #useremail="ngModel">
+      </div>
+      <div class="field">
+        <label>Mobile *</label>
+        <div class="input-flag">
+          <select name="dial" [(ngModel)]="selectedDial" required>
+            <option *ngFor="let c of countryCodes" [value]="c.code">{{c.code}} ({{c.label}})</option>
+          </select>
+          <input type="tel" name="usermobile" [(ngModel)]="mobileLocal" required #usermobile="ngModel" placeholder="mobile number">
+        </div>
+      </div>
+      <div class="field">
+        <label>Address *</label>
+        <input type="text" name="useraddress" [(ngModel)]="user.address" required #useraddress="ngModel">
+      </div>
+      <div class="field">
+        <label>New password</label>
+        <input type="password" name="pwd" [(ngModel)]="user.password" #userpassword="ngModel" placeholder="Leave blank to keep current password">
+        <small class="hint">At least 6 characters with upper, lower, digit, special char.</small>
+      </div>
+      <div class="field">
+        <label>Confirm password</label>
+        <input type="password" name="ConfirmPassword" [(ngModel)]="userConfirmPassword" #userconfirmPassword="ngModel">
+      </div>
+
+      <button [disabled]="Updateform.form.invalid || (user.password && userConfirmPassword !== user.password)" type="submit" class="save-btn">Save changes</button>
+    </form>
+  </div>
+</div>
+

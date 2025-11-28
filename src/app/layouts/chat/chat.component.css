@@ -1,0 +1,49 @@
+.chat-box {
+    width: 410px;
+    height: 476px;
+    z-index: 999;
+    bottom: 0;
+    right: 20px;
+    position: fixed;
+}
+
+.chat-box .input-group {
+    position: absolute;
+    bottom: 3px;
+    right: 4px;
+    width: 98%;
+    height: 43px;
+}
+
+.chat-box.closed {
+  height: 40px;
+  overflow: hidden;
+}
+
+
+.chat-messages {
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-message {
+  max-width: 75%;
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  word-wrap: break-word;
+}
+
+.message-sender {
+  align-self: flex-end;
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+.message-receiver {
+  align-self: flex-start;
+  background-color: #f8d7da;
+  color: #842029;
+}

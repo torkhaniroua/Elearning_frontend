@@ -1,0 +1,119 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate of Appreciation</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background-color: #fff;
+      padding: 40px;
+      color: #2c2c2c;
+    }
+    .certificate {
+      border: 8px solid #eee;
+      padding: 40px;
+      width: 1112px;
+      height: 746px;
+      margin: auto;
+      position: relative;
+    }
+    .certificate h1 {
+      text-align: center;
+      font-size: 30px;
+      color: #3d3d3d;
+      margin-bottom: 71px;
+    }
+    .certificate p {
+      text-align: center;
+      margin: 5px 0;
+    }
+    .name {
+      font-size: 38px;
+      font-weight: bold;
+      padding: 10px;
+      display: inline-block;
+      margin: 16px 0;
+    }
+    .info {
+      display: flex;
+      justify-content: space-around;
+      margin: 30px 0;
+      font-weight: bold;
+    }
+    .info span {
+      display: block;
+      margin-top: 8px;
+      color: #733f3f;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+    .signature {
+      text-align: center;
+    }
+    .signature img {
+      height: 40px;
+    }
+    .logo {
+      font-size: 40px;
+      font-weight: bold;
+      color: #2c2c2c;
+      text-align: center;
+    }
+    .subtext {
+      text-align: center;
+      font-size: 14px;
+      color: #6d6d6d;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="certificate" style="
+    background-image: url('../../../assets/img/backgroundCertif.png');
+    background-repeat: no-repeat;
+">
+    <h1>CERTIFICATE OF APPRECIATION</h1>
+    <p style="
+    margin-bottom: 57px;
+    font-size: 18px;
+">THIS CERTIFICATE IS PROUDLY PRESENTED TO</p>
+    <div style="text-align: center;">
+      <div class="name">{{username}}</div>
+    </div>
+    <p style="
+    margin-top: 30px;
+">For the successful completion of:</p>
+    <div class="info">
+      <div>
+        COURSE:
+        <span>{{cours?.coursename}}</span>
+      </div>
+      <div>
+        TIME:
+        <span>{{cours?.enrolleddate}}</span>
+      </div>
+    </div>
+
+    <div class="footer" style="
+    display: flow;
+    margin-top: 60px;
+">
+      <div class="logo" style=""><img src="../../../../favicon.ico" style="font-size: 3px;width: 92px;"></div><div>
+        <p style="
+    font-size: 18px;
+"><strong>{{today}}</strong></p>
+        <p style="
+    font-size: 21px;
+">Date</p>
+      </div>
+
+
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,79 @@
+<div class="container mt-5">
+  <h2 class="text-primary mb-4 d-flex align-items-center">
+    <i class="bi bi-journal-text me-2 fs-3"></i> Course List
+  </h2>
+
+  <div *ngIf="courses.length > 0" class="row g-4">
+    <div class="col-md-6 col-lg-4" *ngFor="let course of courses">
+      <div class="card shadow-sm h-100">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title text-primary d-flex align-items-center mb-3">
+            <i class="bi bi-book me-2"></i> {{ course.coursename }}
+          </h5>
+
+          <ul class="list-unstyled mb-4 flex-grow-1">
+            <li><strong>Instructor:</strong> {{ course.instructorname }}</li>
+            <li><strong>Language:</strong> {{ course.language }}</li>
+            <li><strong>Type:</strong> {{ course.coursetype }}</li>
+            <li class="mt-2">
+              <strong>Status:</strong>
+              <span
+                class="badge"
+                [ngClass]="course.isPremuim ? 'bg-warning text-dark' : 'bg-secondary text-light'">
+                {{ course.isPremuim ? 'Premium' : 'Free' }}
+              </span>
+            </li>
+          </ul>
+
+          <!-- Action buttons -->
+          <div *ngIf="editingCourseId !== course.id" class="mt-auto d-flex gap-2">
+            <button class="btn btn-outline-primary btn-sm flex-grow-1" (click)="editCourse(course)">
+              <i class="bi bi-pencil-square me-1"></i> Edit
+            </button>
+            <button class="btn btn-outline-danger btn-sm flex-grow-1" (click)="deleteCourse(course.id)">
+              <i class="bi bi-trash me-1"></i> Delete
+            </button>
+          </div>
+
+          <!-- Editable form -->
+         <form *ngIf="editingCourseId === course.id" class="mt-3">
+  <div class="mb-2">
+    <input type="text" name="coursename" class="form-control" [(ngModel)]="editedCourse.coursename" placeholder="Course Name" />
+  </div>
+  <div class="mb-2">
+    <input type="text" name="instructorname" class="form-control" [(ngModel)]="editedCourse.instructorname" placeholder="Instructor" />
+  </div>
+  <div class="mb-2">
+    <input type="text" name="language" class="form-control" [(ngModel)]="editedCourse.language" placeholder="Language" />
+  </div>
+  <div class="mb-2">
+    <input type="text" name="coursetype" class="form-control" [(ngModel)]="editedCourse.coursetype" placeholder="Type" />
+  </div>
+  <div class="mb-3">
+    <select class="form-select" name="isPremuim" [(ngModel)]="editedCourse.isPremuim">
+      <option [value]="true">Premium</option>
+      <option [value]="false">Free</option>
+    </select>
+  </div>
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-success btn-sm flex-grow-1" (click)="saveCourse()">
+      <i class="bi bi-check-circle me-1"></i> Save
+    </button>
+    <button type="button" class="btn btn-secondary btn-sm flex-grow-1" (click)="cancelEdit()">
+      <i class="bi bi-x-circle me-1"></i> Cancel
+    </button>
+  </div>
+</form>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="courses.length === 0" class="alert alert-info text-center">
+    No courses available at the moment.
+  </div>
+</div>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />

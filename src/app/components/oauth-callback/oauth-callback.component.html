@@ -1,0 +1,6 @@
+<div style="max-width:520px;margin:120px auto;text-align:center;">
+  <h2 *ngIf="status === 'loading'">Connexion avec votre compte...</h2>
+  <h2 *ngIf="status === 'success'">Bienvenue !</h2>
+  <h2 *ngIf="status === 'error'">Échec de la connexion</h2>
+  <p style="margin-top:12px;">{{message}}</p>
+</div>

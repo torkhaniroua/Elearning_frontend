@@ -1,0 +1,38 @@
+<div class="sidebar-container">
+    <ul class="sidebar-navigation">
+
+        <div class="card" style="width:235px; background-color: #cc4f4f;">
+            <div id="userimg" style="width:150px;">
+            <img [src]="'assets/img/admin.png'" alt="Card image" style="width:100%">
+            </div>
+            <div style="margin-left: auto; margin-right: auto;"  class="card-body">
+              <h4 style="font-weight: bolder;" class="card-title"><b>{{name}}</b></h4>
+            </div>
+          </div>
+           <li>
+         <i class="fa fa-plus" aria-hidden="true"></i> <label [routerLink]="['/gestu']" style="cursor: pointer;">Users Mangement </label>
+      </li>
+
+      <li>
+         <i class="fa fa-plus" aria-hidden="true"></i> <label [routerLink]="['/addProfessor']" style="cursor: pointer;">Add Professor</label>
+      </li>
+      <li>
+        <i class="fa fa-cart-plus" aria-hidden="true"></i> <label [routerLink]="['/addCourse']" style="cursor: pointer;">Add Course</label>
+     </li>
+     <li>
+      <i class="fa fa-book" aria-hidden="true"></i> <label [routerLink]="['/addchapter']" style="cursor: pointer;">Add Chapters</label>
+     </li>
+      <li>
+        <i class="fa fa-check-square" aria-hidden="true"></i> <label [routerLink]="['/approveprofessor']" style="cursor: pointer;">Approve Professor</label>
+      </li>
+      <li>
+        <i class="fa fa-list" aria-hidden="true"></i> <label [routerLink]="['/courselist']" style="cursor: pointer;">Course List</label>
+      </li>
+      <li>
+        <i class="fa fa-user-o" aria-hidden="true"></i> <label [routerLink]="['/professorlist']" style="cursor: pointer;">Professors</label>
+      </li>
+      <li>
+        <i class="fa fa-user" aria-hidden="true"></i> <label [routerLink]="['/userlist']" style="cursor: pointer;">Users</label>
+      </li>
+    </ul>
+  </div>

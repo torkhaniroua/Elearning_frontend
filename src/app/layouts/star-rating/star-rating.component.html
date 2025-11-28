@@ -1,0 +1,7 @@
+<div class="star-rating">
+    <span class="star" [class.full]="rating >= 1" [class.empty]="rating < 1"  (click)="setRating(1)"></span>
+    <span class="star" [class.full]="rating >= 2" [class.empty]="rating < 2"  (click)="setRating(2)"></span>
+    <span class="star" [class.full]="rating >= 3" [class.empty]="rating < 3"  (click)="setRating(3)"></span>
+    <span class="star" [class.full]="rating >= 4" [class.empty]="rating < 4"  (click)="setRating(4)"></span>
+    <span class="star" [class.full]="rating >= 5" [class.empty]="rating < 5"  (click)="setRating(5)"></span>
+</div>

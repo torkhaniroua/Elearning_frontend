@@ -1,0 +1,10 @@
+<div class="verify-container">
+  <div class="card">
+    <h2>Vérification d'email</h2>
+    <p *ngIf="loading">Validation en cours...</p>
+    <div *ngIf="!loading">
+      <p [class.success]="success" [class.error]="success === false">{{ message }}</p>
+      <a *ngIf="success" class="btn btn-primary" routerLink="/login">Aller à la connexion</a>
+    </div>
+  </div>
+</div>

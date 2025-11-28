@@ -1,0 +1,59 @@
+/* Animation keyframes déjà fournies par Animate.css (voir plus bas) */
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.progress-bar {
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-align: center;
+  color: white;
+  text-shadow: 0 0 3px rgba(0,0,0,0.5);
+}
+
+.list-group-item strong {
+  color: #333;
+}
+
+/* Boutons avec une transition douce */
+.btn {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.btn-success:hover {
+  background-color: #198754cc;
+  color: white;
+}
+
+/* Pour iframe */
+iframe {
+  border-radius: 10px;
+  transition: box-shadow 0.3s ease;
+}
+
+iframe:hover {
+  box-shadow: 0 8px 20px rgba(25, 135, 84, 0.5);
+}
+
+/* Couleurs des liens */
+.link-primary:hover {
+  color: #0a58ca;
+  text-decoration: underline;
+}
+
+.link-danger:hover {
+  color: #bb2d3b;
+  text-decoration: underline;
+}

@@ -1,0 +1,21 @@
+<div class="chat-box card shadow-sm" [ngClass]="{ 'open': isOpen, 'closed': !isOpen }">
+  <div class="card-header d-flex justify-content-between align-items-center bg-primary text-white">
+    <span>{{ title }}</span>
+    <button class="btn btn-sm btn-light" *ngIf="isPremuim" (click)="toggleBot()">{{isBot ? "Bot" : "Professor"}}</button>
+    <button class="btn btn-sm btn-light"  (click)="toggle()">×</button>
+  </div>
+  <div class="card-body p-2">
+    <div #chatContainer class="chat-messages mb-2">
+      <div *ngFor="let msg of messages" [ngClass]="{
+            'message-sender': msg.type === 'sender',
+            'message-receiver': msg.type === 'receiver'
+          }" class="chat-message">
+        {{ msg.text }}
+      </div>
+    </div>
+    <div class="input-group input-group-sm">
+      <input type="text" class="form-control" [(ngModel)]="newMessage" (keyup.enter)="sendMessage()" placeholder="Type a message..." />
+      <button class="btn btn-primary" (click)="sendMessage()">Send</button>
+    </div>
+  </div>
+</div>

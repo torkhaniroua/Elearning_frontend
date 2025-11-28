@@ -1,0 +1,121 @@
+<div class="gest-container">
+  <div class="page-title">
+    <h1>Users & Professors</h1>
+    <p>View and manage everything on one screen</p>
+  </div>
+
+  <div class="cards-row">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>Users</h3>
+          <small>All learner and admin accounts</small>
+        </div>
+        <span class="badge">{{ users?.length || 0 }}</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>ID</th>
+              <th>Mobile</th>
+              <th>Gender</th>
+              <th>Profession</th>
+              <th>Address</th>
+              <th>Password</th>
+              <th>Role</th>
+              <th>Premium</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users">
+              <td>{{ user.username }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.userid }}</td>
+              <td>{{ user.mobile }}</td>
+              <td>{{ user.gender }}</td>
+              <td>{{ user.profession }}</td>
+              <td>{{ user.address }}</td>
+              <td class="mono">{{ user.password }}</td>
+              <td>{{ user.role }}</td>
+              <td>{{ user.isPremuim }}</td>
+              <td>
+                <button class="btn edit" (click)="editUser(user)">Edit</button>
+                <button class="btn delete" (click)="deleteUser(user.email)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3>Professors</h3>
+          <small>Instructors and approval records</small>
+        </div>
+        <span class="badge">{{ professors?.length || 0 }}</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>ID</th>
+              <th>Degree</th>
+              <th>Institution</th>
+              <th>Department</th>
+              <th>Experience</th>
+              <th>Mobile</th>
+              <th>Gender</th>
+              <th>Password</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let prof of professors">
+              <td>{{ prof.professorname }}</td>
+              <td>{{ prof.email }}</td>
+              <td>{{ prof.professorid }}</td>
+              <td>{{ prof.degreecompleted }}</td>
+              <td>{{ prof.institutionname }}</td>
+              <td>{{ prof.department }}</td>
+              <td>{{ prof.experience }}</td>
+              <td>{{ prof.mobile }}</td>
+              <td>{{ prof.gender }}</td>
+              <td class="mono">{{ prof.password }}</td>
+              <td>{{ prof.status }}</td>
+              <td>
+                <button class="btn edit" (click)="editProfessor(prof)">Edit</button>
+                <button class="btn delete" (click)="deleteProfessor(prof.email)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal form for editing -->
+  <div class="modal" *ngIf="selectedUser" (click)="cancelEdit()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h3>Edit {{ isProfessor ? 'Professor' : 'User' }}</h3>
+      <form (submit)="saveChanges()">
+        <div *ngFor="let key of editableKeys" class="form-group">
+          <label>{{ key | titlecase }}</label>
+          <input [(ngModel)]="selectedUser[key]" name="{{key}}" />
+        </div>
+        <div class="modal-buttons">
+          <button type="submit" class="btn save">Save</button>
+          <button type="button" class="btn cancel" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

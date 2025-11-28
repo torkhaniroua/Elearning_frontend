@@ -1,0 +1,67 @@
+<div class="sidebar">
+    <div class="logo-details">
+      <i class='fa fa'></i>
+        <div class="logo_name"><img [src]="'assets/img/male.png'" width="55" height="50"> USER </div>
+        <i class='fa' id="btn" ></i>
+    </div>
+    <ul class="nav-list">
+      <li [routerLink]="['/edituserprofile']">
+        <a>
+          <i class='fa fa-edit'></i>
+          <span class="links_name">Edit Profile</span>
+        </a>
+         <span class="tooltip">Edit Profile</span>
+      </li>
+      <li [routerLink]="['/courselist']">
+       <a>
+         <i [routerLink]="['/prg']"   class='fa fa-trophy' ></i>
+         <span  class="links_name">Start Learning</span>
+       </a>
+       <span   class="tooltip">Start Learning</span>
+     </li>
+     <li [routerLink]="['/mycourses']">
+        <a>
+          <i class='fa fa-graduation-cap' ></i>
+          <span class="links_name">My Learning</span>
+        </a>
+        <span class="tooltip">My Learning</span>
+      </li>
+      <li [routerLink]="['/qz']">
+        <a>
+          <i class='fa fa-heart' ></i>
+          <span class="links_name">QUIZ</span>
+        </a>
+        <span class="tooltip">QUIZ</span>
+      </li>
+     <li [routerLink]="['/courselist']">
+       <a>
+         <i class='fa fa-list' ></i>
+         <span class="links_name">Courses</span>
+       </a>
+       <span class="tooltip">Courses</span>
+     </li>
+     <li [routerLink]="['/professorlist']">
+       <a>
+         <i class='fa fa-user-o' ></i>
+         <span class="links_name">Professors</span>
+       </a>
+       <span class="tooltip">Professors</span>
+     </li>
+     <li [routerLink]="['/userlist']">
+       <a>
+         <i class='fa fa-user' ></i>
+         <span class="links_name">Users</span>
+       </a>
+       <span class="tooltip">Users</span>
+     </li>
+     <li style="align-content: center;" class="profile">
+         <div class="profile-details">
+           <div class="name_job">
+             <div style="align-content: center; font-weight: bolder;" class="name">{{loggedUser}}</div>
+             <div class="job" style="align-content: center; font-weight: bolder;">Role : {{currRole}}</div>
+           </div>
+         </div>
+         <i class='bx bx-log-out' id="log_out" ></i>
+     </li>
+    </ul>
+  </div>

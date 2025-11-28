@@ -1,0 +1,54 @@
+<div class="quiz-container">
+  <h2>Quiz</h2>
+
+  <div class="form-group selector">
+    <label for="courseSelect">Choisir un cours</label>
+    <select id="courseSelect" class="form-control" (change)="onCourseChange($event)">
+      <option value="">-- Sélectionner un cours --</option>
+      <option *ngFor="let c of courses" [value]="c.courseid">{{ c.coursename }}</option>
+    </select>
+  </div>
+
+  <ng-container *ngIf="selectedCourseId; else chooseCourse">
+    <ng-container *ngIf="questions.length > 0; else noQuiz">
+      <div *ngFor="let question of questions" class="question-card">
+        <h3 class="question-title">{{ question.content }}</h3>
+        <ul class="options-list">
+          <li *ngFor="let option of question.options" class="option-item">
+            <label>
+              <input
+                type="radio"
+                name="question{{question.id}}"
+                (change)="selectOption(question.id, option)"
+                [checked]="selectedOptions[question.id]?.id === option.id"
+              />
+              {{ option.content }}
+            </label>
+          </li>
+        </ul>
+      </div>
+
+      <button class="btn-submit" (click)="calculateScore()">Valider</button>
+
+      <div class="result" *ngIf="score !== null">
+        <h2>Score : {{score}} / {{questions.length}}</h2>
+        <h3>Pourcentage : {{ (score / questions.length) * 100 | number:'1.0-2' }}%</h3>
+
+        <button
+          class="btn-certificate"
+          *ngIf="getPercentage() >= 75"
+          (click)="generateCertificate()"
+        >
+          Obtenir le certificat
+        </button>
+      </div>
+    </ng-container>
+    <ng-template #noQuiz>
+      <div class="loading">Aucun quiz disponible pour ce cours.</div>
+    </ng-template>
+  </ng-container>
+
+  <ng-template #chooseCourse>
+    <div class="loading">Veuillez choisir un cours pour afficher le quiz.</div>
+  </ng-template>
+</div>

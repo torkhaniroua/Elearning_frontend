@@ -1,0 +1,31 @@
+.course-card {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-body {
+  background-color: #fff;
+  padding: 1rem 1.25rem;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  color: #2c3e50;
+}
+
+.btn-outline-primary, .btn-primary, .btn-success {
+  border-radius: 30px;
+  padding: 0.5em 1.5em;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 0.85rem;
+  padding: 0.4em 1em;
+}

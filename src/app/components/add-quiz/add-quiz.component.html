@@ -1,0 +1,52 @@
+
+
+<div class="container register">
+    <div class="row">
+        <div class="col-md-9 register-right">
+            <div class="tab-content" id="myTabContent">
+                <div class="tab-pane fade show active" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                    <h3  class="register-heading"><i class="fa fa-sticky-note-o"></i> Add Questions</h3>
+                      <div class="form-group" style="    margin-top: 177px;">
+          <label for="coursename">Course Name: <b class="text-danger">*</b></label>
+          <select class="form-control" id="sel1" name="coursename" [(ngModel)]="selectedCourse" required
+            #coursename="ngModel">
+              <option style="color: lightgray;" selected="true" value="default">select course name</option>
+              <option  *ngFor="let course of coursenames" [value]="course.courseid">{{course.coursename}}</option>
+            </select>
+          <!--<input type="text" class="form-control" placeholder="enter course name" name="coursename" [(ngModel)]="chapter.coursename" required
+          #coursename="ngModel"
+          [class.is-invalid]="coursename.invalid && coursename.touched">
+         <small class="text-danger" [class.d-none]="coursename.valid || coursename.untouched"><b>required field</b></small>-->
+      </div>
+
+      <div style="margin-top: 50px; margin-bottom: 50px;">
+          <div class="quiz" *ngFor="let quiz of question; let quizIndex = index;">
+            <h4>Quiz {{ quizIndex + 1 }}</h4>
+            <div class="form-group">
+              <label for="quizQuestion{{ quizIndex }}">Question : <span style="color: red;">*</span></label>
+              <input type="text" id="quizQuestion{{ quizIndex }}" class="form-control"
+                     [(ngModel)]="quiz.content" name="quizQuestion{{ quizIndex }}" required>
+            </div>
+            <div class="form-group">
+              <div>
+                  <label for="quizCorrectAnswer0{{ quizIndex }}">Correct Answer : <span style="color: red;">*</span></label>
+                  <input type="text" id="quizCorrectAnswer0{{ quizIndex }}" class="form-control"
+                        [(ngModel)]="quiz.options[0].content" name="quizCorrectAnswer0{{ quizIndex }}" required>
+              </div>
+              <div *ngFor="let option of quiz.options; let opetionIndex = index; ">
+                <div *ngIf="opetionIndex > 0">
+                  <label for="quizCorrectAnswer{{ opetionIndex }}{{ quizIndex }}">Wrong Answer : <span style="color: red;">*</span></label>
+                  <input type="text" id="quizCorrectAnswer{{ opetionIndex }}{{ quizIndex }}" class="form-control"
+                        [(ngModel)]="option.content" name="quizCorrectAnswer{{ opetionIndex }}{{ quizIndex }}" required>
+                  <button type="button" class="btn btn-danger" (click)="deleteOption(quizIndex, opetionIndex)">Delete Option</button>
+                </div>
+              </div>
+              <button type="button" style="float: right;" class="btn btn-primary" (click)="addOption(quizIndex)">Add Option</button>
+            </div>
+            <button type="button" class="btn btn-danger" (click)="deleteQuiz(quizIndex)">Delete Quiz</button>
+          </div>
+          <button type="button"  class="btn btn-primary" (click)="addQuiz()">+ Add Quiz</button>
+        </div>
+        <button style="margin-bottom: 20px; float: right; " type="button" class="btn btn-primary" (click)="sendQuiz()">Submit</button>
+
+      </div></div></div></div></div>

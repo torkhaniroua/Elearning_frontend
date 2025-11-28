@@ -1,0 +1,47 @@
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<div class="heading-text"><b>User List</b></div>
+<div class="row">
+  <app-chat *ngIf="ChatIsOpen && (_loginServie.isProfessorLoggedIn())" [(isOpen)]="ChatIsOpen" [receiver]="chatReceiver"></app-chat>
+    <div  *ngFor="let user of users | async" class="col-4 card" id="bloodCards">
+         <div  class="img-block">
+                    <div class="chat-box"  style="    position: absolute;
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 0 20px 0 0;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    display: inline-block;
+    right: 0;">
+  <i class="fa fa-comment" style="margin-right: 15px;" *ngIf=" _loginServie.isProfessorLoggedIn()" (click)="openChat(user.email)"></i>
+  <i class="fa fa-credit-card" *ngIf=" _loginServie.isAdminLoggedIn()" (click)="updateIsPremuim(user.email, user.isPremuim)"   [style.color]="user.isPremuim ? 'gold' : 'black'"
+   style="margin-right: 15px;"></i>
+  <i class="fa fa-trash-o" *ngIf=" _loginServie.isAdminLoggedIn()" (click)="deleteUserNow(user.email)"  style="margin-right: 15px; color: red;"></i>
+
+</div>
+
+
+            <div class="circle">
+                <img   class="bloodimg" [src]="'assets/img/maleuser.png'" width="100" height="100">
+
+            </div>
+        </div>
+        <div class="card-block">
+            <div class="text"><b style="color: maroon;"> {{user.username}} </b></div>
+            <div class="text"><b style="color: darkblue;"> {{user.userid}} </b></div>
+            <div class="text"><b style="color: maroon;"> {{user.email}} </b></div>
+            <div class="text"><b style="color: maroon;"> {{user.profession}} </b></div>
+            <div class="text"><b style="color: maroon;"> {{user.gender}} </b></div>
+            <div class="text"><b style="color: maroon;"> {{user.mobile}} </b></div>
+        </div>
+    </div>
+  </div>
+
+<br><br><br>
+

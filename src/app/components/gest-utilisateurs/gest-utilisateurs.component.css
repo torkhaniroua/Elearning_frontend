@@ -1,0 +1,129 @@
+/* Container */
+.gest-container {
+  max-width: 1250px;
+  margin: 30px auto 60px;
+  padding: 0 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #0c2a4d;
+}
+
+.page-title h1 {
+  font-size: 28px;
+  margin: 0 0 6px;
+}
+.page-title p {
+  margin: 0 0 18px;
+  color: #4a6278;
+}
+
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  padding: 16px 18px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.card-header h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.card-header small {
+  color: #5f7488;
+}
+.badge {
+  background: #0d6efd;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+th, td {
+  padding: 10px 8px;
+  text-align: left;
+  font-size: 13px;
+  border-bottom: 1px solid #e5eef5;
+}
+
+th {
+  background: #0d6efd;
+  color: #fff;
+  font-weight: 700;
+}
+
+tr:nth-child(every) {
+  background: #f9fbfe;
+}
+
+.mono {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  color: #5a6570;
+}
+
+.btn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #fff;
+  margin: 0 3px;
+  transition: all 0.2s ease;
+}
+.btn.edit { background: #0d6efd; }
+.btn.edit:hover { background: #0b5ed7; }
+.btn.delete { background: #e74c3c; }
+.btn.delete:hover { background: #c0392b; }
+.btn.save { background: #27ae60; }
+.btn.cancel { background: #7f8c8d; }
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 320px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+}
+.form-group { margin-bottom: 12px; }
+.form-group label { display:block; font-weight:600; margin-bottom:4px; }
+.form-group input {
+  width: 100%;
+  border: 1px solid #dbe4ed;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+.modal-buttons { display:flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }

@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+.profile-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0 20px;
+}
+
+.profile-card {
+  width: 400px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 26px 30px 30px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.avatar {
+  margin: 0 auto 12px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e3eefc, #f5f8ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar-placeholder span {
+  font-size: 48px;
+  color: #3b4a63;
+  font-weight: 700;
+}
+
+.profile-name {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #24344d;
+}
+.profile-badge {
+  display: inline-block;
+  background: #f3e7c7;
+  color: #8d6f1f;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.profile-details {
+  margin: 12px 0 18px;
+  text-align: left;
+}
+.row-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef2f7;
+  font-size: 14px;
+}
+.row-line:last-child {
+  border-bottom: none;
+}
+.label {
+  color: #6b7a90;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.value {
+  color: #24344d;
+  font-weight: 600;
+}
+
+.editbtn {
+  border: none;
+  border-radius: 20px;
+  background: #0c7058;
+  color: #fff;
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.editbtn:hover {
+  background: #085844;
+}
+
+.success-msg {
+  display: block;
+  margin-top: 10px;
+  color: green;
+}
+
+.edit-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+.edit-card {
+  width: 1050px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px 32px 32px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  font-family: 'Poppins', sans-serif;
+}
+.edit-card h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+.status {
+  color: #1b7f2e;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.status.muted {
+  color: #5f6a7a;
+}
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.photo-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.change-photo {
+  color: #0a66c2;
+  cursor: pointer;
+  font-weight: 600;
+}
+.upload-btn {
+  background: #0c7058;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.upload-btn.secondary {
+  background: #e9eef7;
+  color: #0c7058;
+}
+.upload-msg {
+  color: #0b6c3b;
+  font-size: 12px;
+}
+.selected-file {
+  font-size: 12px;
+  color: #24344d;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 16px;
+  margin-top: 10px;
+}
+.form-grid .field:nth-last-child(2),
+.form-grid .field:nth-last-child(1) {
+  grid-column: span 1;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+}
+.field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7a90;
+  margin-bottom: 4px;
+}
+.field input,
+.field select {
+  padding: 10px 12px;
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #24344d;
+}
+.input-flag {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.input-flag .flag {
+  padding: 0 10px;
+  background: #f6f8fb;
+  font-size: 16px;
+}
+.input-flag input {
+  border: none;
+  border-left: 1px solid #d9e2ec;
+  border-radius: 0;
+  flex: 1;
+  padding: 10px 12px;
+}
+.hint {
+  font-size: 11px;
+  color: #7c8697;
+  margin-top: 4px;
+}
+.save-btn {
+  grid-column: 1 / -1;
+  background: linear-gradient(90deg, #0d6efd, #0a4dbf);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 0;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
